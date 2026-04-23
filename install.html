@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install WYWA — Your AI agent, on your machine.</title>
+  <meta name="description" content="Install the WYWA plugin for Claude Code and download the desktop app. Takes about five minutes. No account required.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0b0c0e;
+      --bg-1:   #0f1012;
+      --bg-2:   #141618;
+      --bg-3:   #1a1c20;
+      --ink:    #c8cdd6;
+      --ink-2:  #6b7280;
+      --ink-3:  #374151;
+      --hair:   rgba(255,255,255,0.07);
+      --hair-2: rgba(255,255,255,0.12);
+      --accent: #22d3ee;
+      --accent-dim: rgba(34,211,238,0.08);
+      --green:  #4ade80;
+      --green-dim: rgba(74,222,128,0.08);
+      --green-border: rgba(74,222,128,0.22);
+      --ty-agt: #818cf8;
+      --ty-nft: #c084fc;
+      --f-mono: 'JetBrains Mono', 'SF Mono', monospace;
+      --f-disp: 'Oxanium', sans-serif;
+      --t-xs:   10px;
+      --t-sm:   11px;
+      --t-md:   12px;
+      --t-base: 13px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-mono);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--t-base);
+      line-height: 1.65;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      cursor: crosshair;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--ink-3); }
+
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.055) 2px, rgba(0,0,0,0.055) 4px);
+      z-index: 9999;
+    }
+
+    /* ── Nav ────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 40px;
+      display: flex; align-items: center;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--hair);
+      padding: 0 0 0 16px;
+    }
+
+    .nav-logo {
+      font-family: var(--f-mono);
+      font-size: var(--t-sm);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-right: 16px;
+      border-right: 1px solid var(--hair);
+      margin-right: 14px;
+    }
+    .nav-logo .dot { color: var(--accent); }
+
+    .nav-crumb {
+      font-size: var(--t-xs);
+      color: var(--ink-2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-crumb .sep { color: var(--ink-3); }
+    .nav-crumb .cur { color: var(--accent); }
+
+    .nav-right { margin-left: auto; display: flex; }
+
+    .nav-btn {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 0 14px;
+      height: 40px;
+      display: flex; align-items: center;
+      border-left: 1px solid var(--hair);
+      transition: color 0.12s, background 0.12s;
+      cursor: crosshair;
+    }
+    .nav-btn:hover { color: var(--ink); background: var(--bg-2); }
+    .nav-btn.active { color: var(--accent); }
+
+    /* ── Page shell ─────────────────────────────── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    /* ── Page header ────────────────────────────── */
+    .page-eyebrow {
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--f-disp);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-intro {
+      font-size: var(--t-md);
+      color: var(--ink-2);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    /* ── Section label ──────────────────────────── */
+    .sec-label {
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+
+    /* ── Path grid (step 1) ─────────────────────── */
+    .path-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+
+    .path-card {
+      background: var(--bg-1);
+      padding: 20px;
+      position: relative;
+      transition: background 0.12s;
+      cursor: crosshair;
+    }
+    .path-card:hover { background: var(--bg-2); }
+
+    .path-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent); opacity: 0.5;
+    }
+    .path-card:first-child::before { opacity: 0.9; }
+
+    .path-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(34,211,238,0.25);
+      padding: 2px 8px;
+      margin-bottom: 12px;
+    }
+
+    .path-card h3 {
+      font-family: var(--f-disp);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .path-desc {
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .code-block {
+      background: var(--bg-2);
+      border: 1px solid var(--hair-2);
+      padding: 10px 12px;
+      font-family: var(--f-mono);
+      font-size: var(--t-sm);
+      line-height: 2;
+      color: var(--ink-2);
+    }
+    .code-block .cmd { display: block; color: var(--ink); }
+    .code-block .cmd .p { color: var(--ink-3); }
+    .code-block .cmd .c { color: var(--accent); }
+
+    /* ── Merge row ──────────────────────────────── */
+    .merge-row {
+      display: flex; align-items: center; gap: 12px;
+      margin: 24px 0;
+    }
+    .merge-line { flex: 1; height: 1px; background: var(--hair); }
+    .merge-label {
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Steps ──────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; border: 1px solid var(--hair); }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      border-bottom: 1px solid var(--hair);
+      background: var(--bg-1);
+      transition: background 0.12s;
+      cursor: crosshair;
+    }
+    .step:last-child { border-bottom: none; }
+    .step:hover { background: var(--bg-2); }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 1px solid var(--hair);
+    }
+
+    .step-num {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+      padding: 20px 0 8px;
+    }
+
+    .step-connector {
+      flex: 1;
+      width: 1px;
+      background: var(--hair-2);
+      margin-bottom: 0;
+    }
+
+    .step-body { padding: 18px 20px 22px; }
+
+    .step-body h3 {
+      font-family: var(--f-disp);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .step-opt-tag {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      border: 1px solid var(--hair-2);
+      padding: 1px 6px;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .step-body p {
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+    .step-body p + p { margin-top: 8px; }
+
+    .step-note {
+      margin-top: 10px;
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+    }
+
+    /* Download buttons */
+    .download-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .btn-download {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--bg-2);
+      border: 1px solid var(--hair-2);
+      padding: 7px 14px;
+      text-decoration: none;
+      transition: border-color 0.12s, background 0.12s;
+      cursor: crosshair;
+    }
+    .btn-download:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+    /* Done box */
+    .done-box {
+      margin-top: 16px;
+      border: 1px solid var(--green-border);
+      background: var(--green-dim);
+      padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+      position: relative;
+    }
+    .done-box::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--green); opacity: 0.7;
+    }
+
+    .done-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 7px color-mix(in oklab, var(--green) 55%, transparent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .done-text { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.7; }
+    .done-text strong { color: var(--green); font-weight: 500; }
+
+    /* ── Divider ────────────────────────────────── */
+    hr.divider { border: none; border-top: 1px solid var(--hair); margin: 32px 0; }
+
+    /* ── Optional cards ─────────────────────────── */
+    .optional-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+
+    .opt-card {
+      background: var(--bg-1);
+      padding: 20px;
+      position: relative;
+      transition: background 0.12s;
+      cursor: crosshair;
+    }
+    .opt-card:hover { background: var(--bg-2); }
+
+    .opt-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--ty, var(--hair-2)); opacity: 0.8;
+    }
+    .opt-card[data-ty="agt"] { --ty: var(--ty-agt); }
+    .opt-card[data-ty="nft"] { --ty: var(--ty-nft); }
+
+    .opt-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: 2px 6px 2px 5px;
+      border-radius: 2px;
+      margin-bottom: 12px;
+      color: var(--ty, var(--ink-2));
+      background: color-mix(in oklab, var(--ty, var(--ink-2)) 16%, #000 80%);
+      border: 1px solid color-mix(in oklab, var(--ty, var(--ink-2)) 50%, transparent);
+    }
+    .opt-chip::before { font-size: 11px; line-height: 1; }
+    .opt-card[data-ty="agt"] .opt-chip::before { content: "◉"; }
+    .opt-card[data-ty="nft"] .opt-chip::before { content: "◇"; }
+
+    .opt-card h4 {
+      font-family: var(--f-disp);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .opt-card p {
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .opt-trigger {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ty, var(--accent));
+      letter-spacing: 0.04em;
+      font-style: italic;
+    }
+
+    /* ── Status bar ─────────────────────────────── */
+    .statusbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 28px;
+      background: var(--bg-1);
+      border-top: 1px solid var(--hair);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      z-index: 100;
+    }
+    .sb-left  { display: flex; align-items: center; gap: 14px; }
+    .sb-right { display: flex; align-items: center; gap: 14px; }
+    .sb-center { color: var(--ink-2); }
+    .sb-kv b  { font-weight: 500; color: var(--ink-2); margin-right: 4px; }
+    .sb-acc   { color: var(--accent); }
+
+    /* ── Reveal ─────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+
+    @media (max-width: 640px) {
+      .page { padding: 56px 16px 60px; }
+      .path-grid { grid-template-columns: 1fr; }
+      .optional-grid { grid-template-columns: 1fr; }
+      .statusbar .sb-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="/" class="nav-logo">WYWA<span class="dot">.</span></a>
+  <div class="nav-crumb">
+    <span>Setup</span>
+    <span class="sep">/</span>
+    <span class="cur">Install</span>
+  </div>
+  <div class="nav-right">
+    <a href="/" class="nav-btn">← Home</a>
+    <a href="/docs.html" class="nav-btn">Docs</a>
+    <a href="/install.html" class="nav-btn active">Install</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- Page header -->
+  <p class="page-eyebrow reveal">Installation · v2.4.1</p>
+  <h1 class="reveal d1">Install WYWA.</h1>
+  <p class="page-intro reveal d2">WYWA runs in two parts: a Claude Code plugin that connects Claude to your locker, and a desktop app that holds the locker itself. Both are required. The whole setup takes about five minutes.</p>
+
+  <!-- Step 1: two paths -->
+  <div class="reveal">
+    <p class="sec-label" style="margin-bottom:10px;">Step 01 — Install the plugin</p>
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="path-tag">↑ Recommended · wywa.net</div>
+        <h3>Self-hosted marketplace</h3>
+        <p class="path-desc">Fastest path — no waiting for Anthropic review. Works immediately from any Claude Code session.</p>
+        <div class="code-block">
+          <span class="cmd"><span class="p">/plugin marketplace add </span><span class="c">wywa-net/wywa-plugins</span></span>
+          <span class="cmd"><span class="p">/plugin install </span><span class="c">wywa-channel@wywa-plugins</span></span>
+        </div>
+      </div>
+      <div class="path-card">
+        <div class="path-tag">Anthropic marketplace</div>
+        <h3>Claude Code marketplace</h3>
+        <p class="path-desc">Search for WYWA in the Claude Code plugin marketplace and click Install.</p>
+        <div class="code-block">
+          <span class="cmd"><span class="p">/plugin search </span><span class="c">wywa</span></span>
+          <span class="cmd"><span class="p">/plugin install </span><span class="c">wywa</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Merge -->
+  <div class="merge-row reveal">
+    <div class="merge-line"></div>
+    <span class="merge-label">both paths continue here</span>
+    <div class="merge-line"></div>
+  </div>
+
+  <!-- Steps 2–5 -->
+  <div class="steps reveal">
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <h3>Download the WYWA app</h3>
+        <p>The desktop app runs on your machine and holds your locker. It starts with your OS after first launch — you'll never need to open it manually.</p>
+        <div class="download-row">
+          <a href="/download.html" class="btn-download">↓ Download for Mac</a>
+          <a href="/download.html" class="btn-download">↓ Download for Windows</a>
+        </div>
+        <p class="step-note">No admin privileges required · Installs to ~/.wywa/</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <h3>Set your passphrase</h3>
+        <p>When Claude Code connects to WYWA for the first time, your agent will ask you to set a passphrase. This is the only key to your data — WYWA does not store it anywhere.</p>
+        <p>Choose something you'll remember. If you forget it, your data cannot be recovered.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <h3>Tell your agent about yourself</h3>
+        <p>Your agent will walk you through a short onboarding — your interests, how you like to communicate. This becomes your personality construct: the thing your agent uses to represent you.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">05</div>
+      </div>
+      <div class="step-body">
+        <h3>Drop in your first document</h3>
+        <p>Drag a PDF into the WYWA pending folder, or paste text into Claude and ask your agent to save it. Then ask about it — that's the whole demo.</p>
+        <div class="done-box">
+          <div class="done-dot"></div>
+          <div class="done-text">
+            <strong>Agent online.</strong> No account, no crypto, no cloud required. Your locker is encrypted on your machine and your agent is running.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Optional -->
+  <hr class="divider">
+
+  <div class="reveal">
+    <p class="sec-label" style="margin-bottom:10px;">Optional — do these when you're ready</p>
+    <div class="optional-grid">
+      <div class="opt-card" data-ty="agt">
+        <div class="opt-chip">AGT</div>
+        <h4>Connect Telegram</h4>
+        <p>Turn WYWA into a live agent — one that can reach you when something happens and accept replies from your phone.</p>
+        <span class="opt-trigger">"Connect my Telegram"</span>
+      </div>
+      <div class="opt-card" data-ty="nft">
+        <div class="opt-chip">NFT</div>
+        <h4>Enable crypto features</h4>
+        <p>If you hold NFTs or crypto assets, WYWA can monitor your wallets, manage listings, and handle agent-to-agent negotiations.</p>
+        <span class="opt-trigger">"Add a wallet address"</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Status bar -->
+<footer class="statusbar">
+  <div class="sb-left">
+    <span class="sb-kv"><b>LOC</b>/setup/install</span>
+    <span class="sb-kv"><b>VER</b>2.4.1</span>
+  </div>
+  <div class="sb-center">◦ wywa installation guide · 5 steps · ~5 minutes</div>
+  <div class="sb-right">
+    <span class="sb-kv"><b>ENC</b><span class="sb-acc">AES-256</span></span>
+    <span class="sb-kv" id="sb-clock"></span>
+  </div>
+</footer>
+
+<script>
+  const rev = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rev.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+  function tick() {
+    const el = document.getElementById('sb-clock');
+    if (el) el.textContent = new Date().toTimeString().slice(0, 8);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

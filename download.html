@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WYWA Download — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0b0c0e;
+      --bg-1:   #0f1012;
+      --bg-2:   #141618;
+      --bg-3:   #1a1c20;
+      --ink:    #c8cdd6;
+      --ink-2:  #6b7280;
+      --ink-3:  #374151;
+      --hair:   rgba(255,255,255,0.07);
+      --hair-2: rgba(255,255,255,0.12);
+      --accent: #22d3ee;
+      --accent-dim: rgba(34,211,238,0.08);
+      --f-mono: 'JetBrains Mono', 'SF Mono', monospace;
+      --f-disp: 'Oxanium', sans-serif;
+      --t-xs:   10px;
+      --t-sm:   11px;
+      --t-md:   12px;
+      --t-base: 13px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: var(--f-mono);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--t-base);
+      line-height: 1.65;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      cursor: crosshair;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--ink-3); }
+
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.055) 2px, rgba(0,0,0,0.055) 4px);
+      z-index: 9999;
+    }
+
+    /* ── Nav ────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 40px;
+      display: flex; align-items: center;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--hair);
+      padding: 0 0 0 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      font-family: var(--f-mono);
+      font-size: var(--t-sm);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-right: 16px;
+      border-right: 1px solid var(--hair);
+      margin-right: 14px;
+    }
+    .nav-logo .dot { color: var(--accent); }
+
+    .nav-crumb {
+      font-size: var(--t-xs);
+      color: var(--ink-2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-crumb .sep { color: var(--ink-3); }
+    .nav-crumb .cur { color: var(--accent); }
+
+    .nav-right { margin-left: auto; display: flex; }
+
+    .nav-btn {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 0 14px;
+      height: 40px;
+      display: flex; align-items: center;
+      border-left: 1px solid var(--hair);
+      transition: color 0.12s, background 0.12s;
+      cursor: crosshair;
+    }
+    .nav-btn:hover { color: var(--ink); background: var(--bg-2); }
+
+    /* ── Main centred content ───────────────────── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 68px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 540px;
+      border: 1px solid var(--hair-2);
+      background: var(--bg-1);
+      position: relative;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent); opacity: 0.6;
+    }
+
+    /* Panel header bar */
+    .panel-bar {
+      height: 32px;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--hair);
+      display: flex; align-items: center;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
+    .panel-bar-label {
+      font-size: var(--t-xs);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .panel-bar-status {
+      margin-left: auto;
+      font-size: var(--t-xs);
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .status-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 60%, transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* Panel body */
+    .panel-body { padding: 36px 32px 32px; }
+
+    .eyebrow {
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--f-disp);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h1 .acc { color: var(--accent); }
+
+    .body-text {
+      font-size: var(--t-md);
+      color: var(--ink-2);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    /* Platform rows */
+    .platform-list { display: flex; flex-direction: column; gap: 1px; margin-bottom: 28px; }
+
+    .platform-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--hair);
+      border-left: 2px solid var(--hair-2);
+    }
+
+    .platform-name {
+      font-size: var(--t-sm);
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      flex: 1;
+    }
+
+    .platform-tag {
+      font-size: var(--t-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      border: 1px solid var(--hair-2);
+      padding: 2px 8px;
+    }
+
+    /* Notify form */
+    .notify-label {
+      font-size: var(--t-xs);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    .notify-row {
+      display: flex; gap: 1px;
+    }
+
+    .notify-input {
+      flex: 1;
+      font-family: var(--f-mono);
+      font-size: var(--t-md);
+      background: var(--bg-2);
+      border: 1px solid var(--hair-2);
+      border-right: none;
+      color: var(--ink);
+      padding: 9px 12px;
+      outline: none;
+      cursor: crosshair;
+      transition: border-color 0.12s;
+    }
+    .notify-input::placeholder { color: var(--ink-3); }
+    .notify-input:focus { border-color: var(--accent); }
+
+    .notify-btn {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      cursor: crosshair;
+      transition: opacity 0.12s;
+      white-space: nowrap;
+    }
+    .notify-btn:hover { opacity: 0.85; }
+
+    .notify-note {
+      margin-top: 8px;
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+
+    /* Confirm state */
+    .notify-confirm {
+      display: none;
+      align-items: center; gap: 10px;
+      padding: 10px 14px;
+      background: rgba(34,211,238,0.06);
+      border: 1px solid rgba(34,211,238,0.2);
+      margin-top: 1px;
+    }
+    .notify-confirm.visible { display: flex; }
+    .confirm-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 55%, transparent);
+      flex-shrink: 0;
+    }
+    .confirm-text { font-size: var(--t-xs); color: var(--accent); letter-spacing: 0.06em; }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 24px;
+      font-size: var(--t-xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.12s;
+      cursor: crosshair;
+    }
+    .back-link:hover { color: var(--ink-2); }
+
+    /* ── Status bar ─────────────────────────────── */
+    .statusbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 28px;
+      background: var(--bg-1);
+      border-top: 1px solid var(--hair);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      z-index: 100;
+    }
+    .sb-left  { display: flex; align-items: center; gap: 14px; }
+    .sb-right { display: flex; align-items: center; gap: 14px; }
+    .sb-kv b  { font-weight: 500; color: var(--ink-2); margin-right: 4px; }
+
+    @media (max-width: 480px) {
+      .panel-body { padding: 24px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">WYWA<span class="dot">.</span></a>
+  <div class="nav-crumb">
+    <span>Setup</span>
+    <span class="sep">/</span>
+    <span class="cur">Download</span>
+  </div>
+  <div class="nav-right">
+    <a href="/" class="nav-btn">← Home</a>
+    <a href="/install.html" class="nav-btn">Install</a>
+    <a href="/docs.html" class="nav-btn">Docs</a>
+  </div>
+</nav>
+
+<main>
+  <div class="panel">
+
+    <div class="panel-bar">
+      <span class="panel-bar-label">wywa desktop app</span>
+      <span class="panel-bar-status">
+        <span class="status-dot"></span>
+        In development
+      </span>
+    </div>
+
+    <div class="panel-body">
+      <p class="eyebrow">Download · Mac &amp; Windows</p>
+      <h1>Coming <span class="acc">soon.</span></h1>
+      <p class="body-text">The WYWA desktop app is currently in development. Drop your email below and we'll notify you the moment it's available for download.</p>
+
+      <div class="platform-list">
+        <div class="platform-row">
+          <span class="platform-name">macOS — Apple Silicon &amp; Intel</span>
+          <span class="platform-tag">Pending</span>
+        </div>
+        <div class="platform-row">
+          <span class="platform-name">Windows — 10 &amp; 11</span>
+          <span class="platform-tag">Pending</span>
+        </div>
+      </div>
+
+      <p class="notify-label">Notify me on release</p>
+      <div class="notify-row">
+        <input type="email" class="notify-input" id="email-input" placeholder="your@email.com">
+        <button class="notify-btn" id="notify-btn" onclick="handleNotify()">Notify me →</button>
+      </div>
+      <div class="notify-confirm" id="notify-confirm">
+        <div class="confirm-dot"></div>
+        <span class="confirm-text">Registered. We'll reach out when the app is ready.</span>
+      </div>
+      <div id="notify-error" style="display:none;margin-top:8px;font-size:10px;color:rgba(248,113,113,0.8);letter-spacing:0.06em;">Something went wrong — please try again.</div>
+      <p class="notify-note">No spam. One email when the app ships.</p>
+
+      <a href="/install.html" class="back-link">← Back to install guide</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="statusbar">
+  <div class="sb-left">
+    <span class="sb-kv"><b>LOC</b>/setup/download</span>
+    <span class="sb-kv"><b>STATUS</b>in development</span>
+  </div>
+  <div class="sb-right">
+    <span class="sb-kv"><b>ETA</b>TBD</span>
+    <span class="sb-kv" id="sb-clock"></span>
+  </div>
+</footer>
+
+<script>
+  async function handleNotify() {
+    const input = document.getElementById('email-input');
+    const confirm = document.getElementById('notify-confirm');
+    const btn = document.getElementById('notify-btn');
+    const errEl = document.getElementById('notify-error');
+
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      input.style.borderColor = 'rgba(248,113,113,0.6)';
+      setTimeout(() => input.style.borderColor = '', 1400);
+      return;
+    }
+
+    btn.textContent = 'Sending...';
+    btn.style.pointerEvents = 'none';
+    if (errEl) errEl.style.display = 'none';
+
+    try {
+      const res = await fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (!res.ok) throw new Error();
+      btn.textContent = 'Registered ✓';
+      btn.style.opacity = '0.5';
+      input.disabled = true;
+      confirm.classList.add('visible');
+    } catch {
+      btn.textContent = 'Notify me →';
+      btn.style.pointerEvents = 'auto';
+      if (errEl) errEl.style.display = 'block';
+    }
+  }
+
+  document.getElementById('email-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleNotify();
+  });
+
+  function tick() {
+    const el = document.getElementById('sb-clock');
+    if (el) el.textContent = new Date().toTimeString().slice(0, 8);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

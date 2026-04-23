@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WYWA — Command Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0b0c0e;
+      --bg-1:     #0f1012;
+      --bg-2:     #141618;
+      --bg-3:     #1a1c20;
+      --ink:      #c8cdd6;
+      --ink-2:    #6b7280;
+      --ink-3:    #374151;
+      --hair:     rgba(255,255,255,0.07);
+      --hair-2:   rgba(255,255,255,0.12);
+      --accent:   #22d3ee;
+      --ty-doc:   #fbbf24;
+      --ty-img:   #22d3ee;
+      --ty-lnk:   #f472b6;
+      --ty-cpt:   #a3e635;
+      --ty-drn:   #fb923c;
+      --ty-nft:   #c084fc;
+      --ty-agt:   #818cf8;
+      --f-mono:   'JetBrains Mono', 'SF Mono', monospace;
+      --f-disp:   'Oxanium', sans-serif;
+      --f-ui:     'Inter', sans-serif;
+      --t-xs:  10px;
+      --t-sm:  11px;
+      --t-md:  12px;
+      --t-base:13px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-mono);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--t-base);
+      line-height: 1.6;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      cursor: crosshair;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--ink-3); border-radius: 0; }
+
+    /* ── Nav ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 40px;
+      display: flex; align-items: center;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--hair);
+      padding: 0 0 0 16px;
+    }
+
+    .nav-logo {
+      font-family: var(--f-mono);
+      font-size: var(--t-sm);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-right: 16px;
+      border-right: 1px solid var(--hair);
+      margin-right: 14px;
+    }
+    .nav-logo .dot { color: var(--accent); }
+
+    .nav-crumb {
+      font-size: var(--t-xs);
+      color: var(--ink-2);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-crumb .sep { color: var(--ink-3); }
+    .nav-crumb .cur { color: var(--accent); }
+
+    .nav-right { margin-left: auto; display: flex; }
+
+    .nav-btn {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 0 14px;
+      height: 40px;
+      display: flex; align-items: center;
+      border-left: 1px solid var(--hair);
+      transition: color 0.12s, background 0.12s;
+      cursor: crosshair;
+    }
+    .nav-btn:hover { color: var(--ink); background: var(--bg-2); }
+    .nav-btn.active { color: var(--accent); }
+
+    /* ── Layout ───────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      margin-top: 40px;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* ── Sidebar ──────────────────────────────────── */
+    aside {
+      position: sticky; top: 40px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      background: var(--bg-1);
+      border-right: 1px solid var(--hair);
+      padding: 10px 0;
+    }
+
+    .sb-label {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 10px 12px 4px;
+      display: block;
+    }
+
+    .sb-nav { list-style: none; }
+
+    .sb-nav a {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono);
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 4px 12px;
+      border-left: 2px solid transparent;
+      transition: color 0.1s, background 0.1s, border-color 0.1s;
+      cursor: crosshair;
+    }
+    .sb-nav a:hover { color: var(--ink); background: var(--bg-2); }
+    .sb-nav a.active {
+      color: var(--ink);
+      background: color-mix(in oklab, var(--ty, var(--accent)) 10%, transparent);
+      border-left-color: var(--ty, var(--accent));
+    }
+
+    .sb-ic {
+      font-size: 11px; line-height: 1;
+      width: 14px; text-align: center; flex-shrink: 0;
+      color: var(--ty, var(--ink-2));
+      text-shadow: 0 0 5px color-mix(in oklab, var(--ty, transparent) 40%, transparent);
+    }
+
+    .sb-nav a[href="#documents"] { --ty: var(--ty-doc); }
+    .sb-nav a[href="#images"]    { --ty: var(--ty-img); }
+    .sb-nav a[href="#library"]   { --ty: var(--ty-lnk); }
+    .sb-nav a[href="#construct"] { --ty: var(--ty-cpt); }
+    .sb-nav a[href="#lockers"]   { --ty: var(--ink-2); }
+    .sb-nav a[href="#concepts"]  { --ty: var(--ty-cpt); }
+    .sb-nav a[href="#drones"]    { --ty: var(--ty-drn); }
+    .sb-nav a[href="#network"]   { --ty: var(--ty-img); }
+    .sb-nav a[href="#agent"]     { --ty: var(--ty-agt); }
+    .sb-nav a[href="#crypto"]    { --ty: var(--ty-nft); }
+
+    .sb-divider { height: 1px; background: var(--hair); margin: 6px 0; }
+
+    /* ── Main ─────────────────────────────────────── */
+    main { padding: 24px 32px 64px; max-width: 820px; }
+
+    /* ── Page header ──────────────────────────────── */
+    .page-head {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .page-eyebrow {
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: var(--f-disp);
+      font-size: 1.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .page-intro {
+      font-size: var(--t-md);
+      color: var(--ink-2);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* ── Section ──────────────────────────────────── */
+    .doc-section {
+      margin-bottom: 36px;
+      scroll-margin-top: 56px;
+    }
+
+    .section-head {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    /* Type chips */
+    .ty-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: 2px 6px 2px 5px;
+      border-radius: 2px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .ty-chip::before { font-size: 11px; line-height: 1; }
+
+    .chip-doc { color: var(--ty-doc); background: color-mix(in oklab, var(--ty-doc) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-doc) 55%, transparent); }
+    .chip-doc::before { content: "▤"; }
+    .chip-img { color: var(--ty-img); background: color-mix(in oklab, var(--ty-img) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-img) 55%, transparent); }
+    .chip-img::before { content: "▣"; }
+    .chip-lnk { color: var(--ty-lnk); background: color-mix(in oklab, var(--ty-lnk) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-lnk) 55%, transparent); }
+    .chip-lnk::before { content: "→"; }
+    .chip-cpt { color: var(--ty-cpt); background: color-mix(in oklab, var(--ty-cpt) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-cpt) 55%, transparent); }
+    .chip-cpt::before { content: "◈"; }
+    .chip-drn { color: var(--ty-drn); background: color-mix(in oklab, var(--ty-drn) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-drn) 55%, transparent); }
+    .chip-drn::before { content: "◎"; }
+    .chip-nft { color: var(--ty-nft); background: color-mix(in oklab, var(--ty-nft) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-nft) 55%, transparent); }
+    .chip-nft::before { content: "◇"; }
+    .chip-agt { color: var(--ty-agt); background: color-mix(in oklab, var(--ty-agt) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--ty-agt) 55%, transparent); }
+    .chip-agt::before { content: "◉"; }
+    .chip-cmd { color: var(--accent); background: color-mix(in oklab, var(--accent) 18%, #000 80%); border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent); }
+    .chip-cmd::before { content: "⌘"; }
+    .chip-loc { color: var(--ink); background: color-mix(in oklab, var(--ink) 12%, #000 80%); border: 1px solid color-mix(in oklab, var(--ink) 40%, transparent); }
+    .chip-loc::before { content: "□"; }
+
+    h2 {
+      font-family: var(--f-disp);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Subsection label ─────────────────────────── */
+    h3 {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin: 18px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--hair);
+    }
+
+    /* ── Command list ─────────────────────────────── */
+    .cmd-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+
+    .cmd-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 6px 10px;
+      background: var(--bg-1);
+      border: 1px solid transparent;
+      border-left: 2px solid var(--ty-accent, var(--hair-2));
+      transition: border-color 0.1s, background 0.1s;
+      cursor: crosshair;
+    }
+    .cmd-list li:hover { background: var(--bg-2); border-color: color-mix(in oklab, var(--ty-accent, var(--hair-2)) 60%, transparent); border-left-color: var(--ty-accent, var(--ink-2)); }
+
+    .doc-section[data-ty="doc"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-doc) 35%, transparent); }
+    .doc-section[data-ty="img"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-img) 35%, transparent); }
+    .doc-section[data-ty="lnk"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-lnk) 35%, transparent); }
+    .doc-section[data-ty="cpt"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-cpt) 35%, transparent); }
+    .doc-section[data-ty="drn"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-drn) 35%, transparent); }
+    .doc-section[data-ty="nft"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-nft) 35%, transparent); }
+    .doc-section[data-ty="agt"] .cmd-list li { --ty-accent: color-mix(in oklab, var(--ty-agt) 35%, transparent); }
+
+    .cmd-phrase {
+      font-family: var(--f-mono);
+      font-size: var(--t-md);
+      color: var(--ink);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .cmd-desc {
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── Table ────────────────────────────────────── */
+    .cmd-table-wrap { border: 1px solid var(--hair); overflow: hidden; }
+
+    .cmd-table { width: 100%; border-collapse: collapse; font-size: var(--t-md); }
+
+    .cmd-table thead th {
+      text-align: left;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--hair);
+      background: var(--bg-2);
+    }
+
+    .cmd-table tbody tr { border-bottom: 1px solid var(--hair); transition: background 0.1s; cursor: crosshair; }
+    .cmd-table tbody tr:last-child { border-bottom: none; }
+    .cmd-table tbody tr:hover { background: var(--bg-2); }
+
+    .cmd-table td { padding: 8px 12px; vertical-align: top; }
+    .cmd-table td:first-child { font-family: var(--f-mono); font-size: var(--t-md); color: var(--accent); font-weight: 400; white-space: nowrap; }
+    .cmd-table td:last-child { font-family: var(--f-mono); font-size: var(--t-md); color: var(--ink-2); }
+
+    /* ── Note / intro ─────────────────────────────── */
+    .note-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--bg-2);
+      border-left: 2px solid var(--ink-3);
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .note-box code { color: var(--accent); }
+
+    .section-intro {
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .section-intro code { color: var(--accent); }
+
+    /* ── Tips ─────────────────────────────────────── */
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+
+    .tips-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 12px;
+      background: var(--bg-1);
+      border: 1px solid var(--hair);
+      border-left: 2px solid var(--hair-2);
+      font-size: var(--t-sm);
+      color: var(--ink-2);
+      line-height: 1.65;
+      transition: background 0.1s;
+      cursor: crosshair;
+    }
+    .tips-list li:hover { background: var(--bg-2); }
+
+    .tip-n { font-size: var(--t-xs); color: var(--ink-3); letter-spacing: 0.06em; padding-top: 1px; }
+
+    /* ── Crypto section ───────────────────────────── */
+    .crypto-section {
+      border: 1px solid color-mix(in oklab, var(--ty-nft) 28%, transparent);
+      background: color-mix(in oklab, var(--ty-nft) 3%, var(--bg-1));
+      padding: 18px 22px;
+      position: relative;
+    }
+    .crypto-section::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--ty-nft); opacity: 0.75;
+    }
+
+    .crypto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 4px; }
+
+    /* ── Status bar ───────────────────────────────── */
+    .statusbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 28px;
+      background: var(--bg-1);
+      border-top: 1px solid var(--hair);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px;
+      font-family: var(--f-mono);
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      z-index: 100;
+    }
+
+    .sb-left  { display: flex; align-items: center; gap: 14px; }
+    .sb-right { display: flex; align-items: center; gap: 14px; }
+    .sb-center { color: var(--ink-2); }
+    .sb-kv b  { font-weight: 500; color: var(--ink-2); margin-right: 4px; }
+    .sb-acc   { color: var(--accent); }
+
+    /* Subtle scanline overlay */
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.055) 2px, rgba(0,0,0,0.055) 4px);
+      z-index: 9999;
+    }
+
+    .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { display: none; }
+      main { padding: 20px 16px 60px; }
+      .crypto-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="/" class="nav-logo">WYWA<span class="dot">.</span></a>
+  <div class="nav-crumb">
+    <span>Docs</span>
+    <span class="sep">/</span>
+    <span class="cur">Command Reference</span>
+  </div>
+  <div class="nav-right">
+    <a href="/" class="nav-btn">← Home</a>
+    <a href="/install.html" class="nav-btn">Install</a>
+    <a href="/docs.html" class="nav-btn active">Docs</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside>
+    <span class="sb-label">Commands</span>
+    <ul class="sb-nav">
+      <li><a href="#slash"><span class="sb-ic">⌘</span>Slash</a></li>
+      <li><a href="#telegram"><span class="sb-ic">↗</span>Telegram</a></li>
+    </ul>
+
+    <div class="sb-divider"></div>
+
+    <span class="sb-label">Item Types</span>
+    <ul class="sb-nav">
+      <li><a href="#documents"><span class="sb-ic">▤</span>Documents</a></li>
+      <li><a href="#images"><span class="sb-ic">▣</span>Images</a></li>
+      <li><a href="#library"><span class="sb-ic">→</span>Library</a></li>
+      <li><a href="#construct"><span class="sb-ic">◈</span>Construct</a></li>
+      <li><a href="#lockers"><span class="sb-ic">□</span>Lockers</a></li>
+      <li><a href="#concepts"><span class="sb-ic">◈</span>Concepts</a></li>
+      <li><a href="#drones"><span class="sb-ic">◎</span>Drones</a></li>
+      <li><a href="#network"><span class="sb-ic">▣</span>Network</a></li>
+      <li><a href="#agent"><span class="sb-ic">◉</span>Agent</a></li>
+      <li><a href="#crypto"><span class="sb-ic">◇</span>Crypto</a></li>
+    </ul>
+
+    <div class="sb-divider"></div>
+
+    <ul class="sb-nav">
+      <li><a href="#tips" style="--ty: var(--ink-2)"><span class="sb-ic">·</span>Tips</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+
+    <div class="page-head reveal">
+      <p class="page-eyebrow">Reference · v2.4.1</p>
+      <h1>Command Reference</h1>
+      <p class="page-intro">Your agent understands plain language — you don't need exact phrases. This page shows what each item type supports so you know what to ask for. Slash commands run in Claude Code. Everything else is natural language in your Claude session.</p>
+    </div>
+
+    <!-- SLASH COMMANDS -->
+    <div class="doc-section reveal" id="slash">
+      <div class="section-head">
+        <span class="ty-chip chip-cmd">CMD</span>
+        <h2>Slash Commands</h2>
+      </div>
+      <div class="cmd-table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>/wywa:morning</td><td>Morning summary — what happened since your last session</td></tr>
+            <tr><td>/wywa:unlock</td><td>Unlock a document for the current session</td></tr>
+            <tr><td>/wywa:status</td><td>Locker connection health, MCP server state, passphrase status</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div class="doc-section reveal" id="telegram">
+      <div class="section-head">
+        <span class="ty-chip chip-agt">AGT</span>
+        <h2>Telegram Commands</h2>
+      </div>
+      <p class="section-intro">Available once you've connected your bot — say <code>"Connect my Telegram"</code> in Claude to start.</p>
+      <div class="cmd-table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>/start</td><td>Show agent connection status and paired locker</td></tr>
+            <tr><td>/clear</td><td>Reset conversation history — starts fresh context</td></tr>
+            <tr><td>#tagname</td><td>Search all locker content by tag</td></tr>
+            <tr><td>/tag query</td><td>Same as #tagname</td></tr>
+            <tr><td>/search query</td><td>Full-text search across all locker content</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">Reply with item number to retrieve from multi-result searches — <code>2</code>, <code>show 3</code>, <code>send 4</code>.</div>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="doc-section reveal" id="documents" data-ty="doc">
+      <div class="section-head">
+        <span class="ty-chip chip-doc">DOC</span>
+        <h2>Documents</h2>
+      </div>
+      <h3>Adding</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Commit this document"</span><span class="cmd-desc">saves pending → locker</span></li>
+        <li><span class="cmd-phrase">"Save this as a document"</span><span class="cmd-desc">pasted text or content</span></li>
+        <li><span class="cmd-phrase">Drop file into pending folder</span><span class="cmd-desc">auto-picked up on session open</span></li>
+      </ul>
+      <h3>Reading & querying</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What's the key argument in this paper?"</span><span class="cmd-desc">reads from locker, not internet</span></li>
+        <li><span class="cmd-phrase">"Summarise this document"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What do I have about [topic]?"</span><span class="cmd-desc">searches across all docs</span></li>
+        <li><span class="cmd-phrase">"Search my documents for [keyword]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"List all documents in my [locker] locker"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Document unlock</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Unlock this document"</span><span class="cmd-desc">approve in WYWA app</span></li>
+        <li><span class="cmd-phrase">"What's in [document name]?"</span><span class="cmd-desc">agent prompts unlock if needed</span></li>
+      </ul>
+      <h3>Organising</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Tag this document with [tag]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Move this to my [locker] locker"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Add a note to this document: [note]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Update my understanding of this document"</span><span class="cmd-desc">re-extracts concepts + summary</span></li>
+      </ul>
+    </div>
+
+    <!-- IMAGES -->
+    <div class="doc-section reveal" id="images" data-ty="img">
+      <div class="section-head">
+        <span class="ty-chip chip-img">IMG</span>
+        <h2>Images</h2>
+      </div>
+      <h3>Adding</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">Paste image into Claude</span><span class="cmd-desc">analysed + tagged automatically</span></li>
+        <li><span class="cmd-phrase">Drop into pending folder</span><span class="cmd-desc">agent picks up on next session</span></li>
+        <li><span class="cmd-phrase">"Stage this image"</span><span class="cmd-desc">moves to staging before commit</span></li>
+      </ul>
+      <h3>Finding</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Find my screenshot of [description]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What images do I have tagged [tag]?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Show me images from [topic]"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Analysing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What's in this image?"</span><span class="cmd-desc">runs visual analysis</span></li>
+        <li><span class="cmd-phrase">"Describe this screenshot"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Generate a visual analysis for [image name]"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Organising</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Tag this image with [tag]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Rotate this image 90 degrees"</span><span class="cmd-desc">90 · 180 · 270</span></li>
+        <li><span class="cmd-phrase">"Delete this image from my locker"</span><span class="cmd-desc"></span></li>
+      </ul>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="doc-section reveal" id="library" data-ty="lnk">
+      <div class="section-head">
+        <span class="ty-chip chip-lnk">LNK</span>
+        <h2>Library</h2>
+      </div>
+      <h3>Adding</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Save this link: [URL]"</span><span class="cmd-desc">enriches + saves to library</span></li>
+        <li><span class="cmd-phrase">"Save and publish this link"</span><span class="cmd-desc">saves locally + publishes to Arweave</span></li>
+        <li><span class="cmd-phrase">"What links are in my pending queue?"</span><span class="cmd-desc">shows links waiting to commit</span></li>
+      </ul>
+      <h3>Searching</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What have I saved about [topic]?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Search my Library for [keyword]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What's my interest profile based on my Library?"</span><span class="cmd-desc">topic analysis from saved links</span></li>
+      </ul>
+      <h3>Network discovery</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Find curated links about [topic] from the network"</span><span class="cmd-desc">queries Arweave for peer links</span></li>
+      </ul>
+    </div>
+
+    <!-- CONSTRUCT -->
+    <div class="doc-section reveal" id="construct" data-ty="cpt">
+      <div class="section-head">
+        <span class="ty-chip chip-cpt">CPT</span>
+        <h2>Identity & Construct</h2>
+      </div>
+      <h3>Viewing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What do you know about me?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Show me my personality construct"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What are my interests?"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Updating</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Update my interests to include [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Change my communication style to [style]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"I work in [field] — update your understanding"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Previewing & publishing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What would another agent see about me?"</span><span class="cmd-desc">shows public layer</span></li>
+        <li><span class="cmd-phrase">"Preview my construct at the contact tier"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Publish my profile to the network"</span><span class="cmd-desc">writes to Arweave</span></li>
+        <li><span class="cmd-phrase">"Publish my interests"</span><span class="cmd-desc">publishes interest tags for network alignment</span></li>
+      </ul>
+    </div>
+
+    <!-- LOCKERS -->
+    <div class="doc-section reveal" id="lockers">
+      <div class="section-head">
+        <span class="ty-chip chip-loc">LOC</span>
+        <h2>Lockers</h2>
+      </div>
+      <h3>Navigating</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"List my lockers"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Open my [locker name] locker"</span><span class="cmd-desc">scopes searches to this locker</span></li>
+        <li><span class="cmd-phrase">"Close the current locker"</span><span class="cmd-desc">returns to main locker scope</span></li>
+        <li><span class="cmd-phrase">"What's in my [locker name] locker?"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Managing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Create a new locker called [name]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Update the summary for this locker"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Suggest a locker for this content"</span><span class="cmd-desc">agent recommends best fit</span></li>
+        <li><span class="cmd-phrase">"Delete the [locker name] locker"</span><span class="cmd-desc">content is not deleted with locker</span></li>
+      </ul>
+    </div>
+
+    <!-- CONCEPTS -->
+    <div class="doc-section reveal" id="concepts" data-ty="cpt">
+      <div class="section-head">
+        <span class="ty-chip chip-cpt">CPT</span>
+        <h2>Concepts</h2>
+      </div>
+      <h3>Exploring</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What concepts have I been exploring?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What do I know about [concept]?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What's the overlap between [A] and [B]?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"How similar are [concept A] and [concept B]?"</span><span class="cmd-desc">Jaccard similarity score</span></li>
+      </ul>
+      <h3>Managing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Create a concept for [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Merge [concept A] into [concept B]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Add an alias for [concept]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Change the domain of [concept] to [domain]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Regenerate the summary for [concept]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Publish [concept] to the network"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Reconciling</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Run a dry-run reconcile on my concepts"</span><span class="cmd-desc">preview before commit</span></li>
+        <li><span class="cmd-phrase">"Reconcile my concepts"</span><span class="cmd-desc">creates nodes from all content</span></li>
+      </ul>
+      <h3>Interests</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What are my interests?"</span><span class="cmd-desc">lighter-weight · used for network matching</span></li>
+        <li><span class="cmd-phrase">"Add [topic] to my interests"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Remove [topic] from my interests"</span><span class="cmd-desc"></span></li>
+      </ul>
+    </div>
+
+    <!-- DRONES -->
+    <div class="doc-section reveal" id="drones" data-ty="drn">
+      <div class="section-head">
+        <span class="ty-chip chip-drn">DRN</span>
+        <h2>Drones</h2>
+      </div>
+      <p class="section-intro">Specialised agent instances focused on a specific domain. They accumulate knowledge independently from the main Mind.</p>
+      <h3>Creating</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Create a drone for [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Initialise a drone from my [cluster] cluster"</span><span class="cmd-desc">creates from synaptic cluster</span></li>
+      </ul>
+      <h3>Querying</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"List my drones"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What does my [drone name] drone know?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Summarise my [drone name] drone"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Show me the dialogue with my [drone name] drone"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Routing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Route this content"</span><span class="cmd-desc">finds best-matched drone + sends</span></li>
+        <li><span class="cmd-phrase">"Get my routing history"</span><span class="cmd-desc"></span></li>
+      </ul>
+    </div>
+
+    <!-- NETWORK -->
+    <div class="doc-section reveal" id="network" data-ty="img">
+      <div class="section-head">
+        <span class="ty-chip chip-img">NET</span>
+        <h2>Network & Arweave</h2>
+      </div>
+      <h3>Discovering agents</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Discover agents interested in [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Scan the network for concepts related to [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"List peer agents I've found"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What's in my discovery log?"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Dialogue threads</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Scan the network for threads about [topic]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"List my saved dialogue threads"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Contribute to this thread: [text]"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Publish this thread to Arweave"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Publishing</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Publish my agent profile"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Publish this concept to the network"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What's my Arweave status?"</span><span class="cmd-desc">wallet · balance · recent publishes</span></li>
+      </ul>
+    </div>
+
+    <!-- AGENT -->
+    <div class="doc-section reveal" id="agent" data-ty="agt">
+      <div class="section-head">
+        <span class="ty-chip chip-agt">AGT</span>
+        <h2>Agent & Session</h2>
+      </div>
+      <h3>Session start</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What happened while I was away?"</span><span class="cmd-desc">morning summary</span></li>
+        <li><span class="cmd-phrase">"Do I have any messages?"</span><span class="cmd-desc">XMTP inbox check</span></li>
+        <li><span class="cmd-phrase">"What's my agent status?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Check my connection health"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Credits</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"What's my credit balance?"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Show my credit history"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"What do credits cost for [operation]?"</span><span class="cmd-desc"></span></li>
+      </ul>
+      <h3>Telegram</h3>
+      <ul class="cmd-list">
+        <li><span class="cmd-phrase">"Connect my Telegram"</span><span class="cmd-desc">starts bot pairing flow</span></li>
+        <li><span class="cmd-phrase">"Enable auto-respond in Telegram"</span><span class="cmd-desc">agent responds automatically</span></li>
+        <li><span class="cmd-phrase">"Disable auto-respond in Telegram"</span><span class="cmd-desc"></span></li>
+        <li><span class="cmd-phrase">"Clear my Telegram conversation history"</span><span class="cmd-desc"></span></li>
+      </ul>
+    </div>
+
+    <!-- CRYPTO -->
+    <div class="doc-section crypto-section reveal" id="crypto" data-ty="nft">
+      <div class="section-head" style="border-bottom-color: color-mix(in oklab, var(--ty-nft) 28%, transparent);">
+        <span class="ty-chip chip-nft">NFT</span>
+        <h2>Crypto & Wallets</h2>
+        <span style="font-size:var(--t-xs);color:var(--ink-3);letter-spacing:0.1em;margin-left:auto;text-transform:uppercase;">Optional · activate with "add a wallet address"</span>
+      </div>
+      <div class="crypto-grid">
+        <div>
+          <h3>Wallets</h3>
+          <ul class="cmd-list">
+            <li><span class="cmd-phrase">"Add a wallet address"</span><span class="cmd-desc">enables crypto features</span></li>
+            <li><span class="cmd-phrase">"List my watched wallets"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Scan my wallet NFTs"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Show my portfolio overview"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Remove wallet [address]"</span><span class="cmd-desc"></span></li>
+          </ul>
+          <h3 style="margin-top:14px;">NFT inventory</h3>
+          <ul class="cmd-list">
+            <li><span class="cmd-phrase">"Show my NFT inventory"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Quick-list [NFT] for sale"</span><span class="cmd-desc"></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Listings & trading</h3>
+          <ul class="cmd-list">
+            <li><span class="cmd-phrase">"List my active listings"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Create a listing for [NFT]"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Cancel my listing for [NFT]"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"What offers do I have?"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Counter [agent] at [price]"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Accept the offer from [agent]"</span><span class="cmd-desc"></span></li>
+            <li><span class="cmd-phrase">"Show my trade history"</span><span class="cmd-desc"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="doc-section reveal" id="tips">
+      <div class="section-head">
+        <span style="font-family:var(--f-mono);font-size:var(--t-xs);color:var(--ink-3);letter-spacing:0.2em;">· · ·</span>
+        <h2>Tips</h2>
+      </div>
+      <ul class="tips-list">
+        <li><span class="tip-n">01</span><span>You don't need exact phrasing. "what have I saved about transformers" and "search documents for transformers" both work.</span></li>
+        <li><span class="tip-n">02</span><span>If the agent can't read a document's full content it will prompt you to unlock it. Approve in the WYWA app and the agent proceeds automatically.</span></li>
+        <li><span class="tip-n">03</span><span>Searches are scoped to the currently open locker. Say "close the current locker" first to search from main Mind scope.</span></li>
+        <li><span class="tip-n">04</span><span>New MCP tools only become available after restarting Claude Desktop. If a tool seems missing after an update, restart first.</span></li>
+        <li><span class="tip-n">05</span><span>Run "dry-run reconcile" after processing a batch of new documents — previews what concept nodes would be created before you commit.</span></li>
+        <li><span class="tip-n">06</span><span>The agent refers to itself as "your agent". If you're not sure what it can do, just ask — it knows its own tools.</span></li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<!-- Status bar -->
+<footer class="statusbar">
+  <div class="sb-left">
+    <span class="sb-kv"><b>LOC</b>/docs/commands</span>
+    <span class="sb-kv"><b>VER</b>2.4.1</span>
+  </div>
+  <div class="sb-center">◦ wywa command reference · 10 item types · slash · telegram · tips</div>
+  <div class="sb-right">
+    <span class="sb-kv"><b>ITEMS</b><span class="sb-acc">10</span></span>
+    <span class="sb-kv" id="sb-clock"></span>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.doc-section');
+  const links = document.querySelectorAll('aside .sb-nav a');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`aside a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  const rev = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rev.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+  function tick() {
+    const now = new Date();
+    document.getElementById('sb-clock').textContent = now.toTimeString().slice(0, 8);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
